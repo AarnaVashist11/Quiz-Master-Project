@@ -1,0 +1,145 @@
+
+
+[
+  {
+    "subject": "Python",
+    "question": "Which keyword is used to define a function in Python?",
+    "options": ["function", "def", "define", "fun", "return"],
+    "answer": "def"
+  },
+  {
+    "subject": "Python",
+    "question": "Which data type stores True or False?",
+    "options": ["int", "str", "float", "bool", "list"],
+    "answer": "bool"
+  },
+  {
+    "subject": "Python",
+    "question": "Which function is used to display output?",
+    "options": ["input()", "print()", "show()", "display()", "output()"],
+    "answer": "print()"
+  },
+  {
+    "subject": "Python",
+    "question": "Which operator is used for exponentiation?",
+    "options": ["+", "//", "**", "%", "*"],
+    "answer": "**"
+  },
+  {
+    "subject": "Python",
+    "question": "Which method adds an element to the end of a list?",
+    "options": ["add()", "insert()", "append()", "push()", "extendone()"],
+    "answer": "append()"
+  },
+
+  {
+    "subject": "DSA",
+    "question": "What is the full form of DSA?",
+    "options": [
+      "Data Structure and Algorithm",
+      "Digital System Application",
+      "Data Software Analysis",
+      "Dynamic System Algorithm",
+      "Database Structure Application"
+    ],
+    "answer": "Data Structure and Algorithm"
+  },
+  {
+    "subject": "DSA",
+    "question": "Which data structure follows LIFO?",
+    "options": ["Queue", "Stack", "Array", "Linked List", "Tree"],
+    "answer": "Stack"
+  },
+  {
+    "subject": "DSA",
+    "question": "Which data structure follows FIFO?",
+    "options": ["Stack", "Tree", "Queue", "Graph", "Heap"],
+    "answer": "Queue"
+  },
+  {
+    "subject": "DSA",
+    "question": "Which data structure stores elements in indexed positions?",
+    "options": ["Array", "Stack", "Queue", "Graph", "Tree"],
+    "answer": "Array"
+  },
+  {
+    "subject": "DSA",
+    "question": "What is the time complexity of binary search in a sorted array?",
+    "options": ["O(n)", "O(n²)", "O(log n)", "O(1)", "O(n log n)"],
+    "answer": "O(log n)"
+  },
+
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 12 × 8?",
+    "options": ["84", "92", "96", "108", "88"],
+    "answer": "96"
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the square root of 144?",
+    "options": ["10", "11", "12", "13", "14"],
+    "answer": "12"
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the value of 2³?",
+    "options": ["4", "6", "8", "12", "16"],
+    "answer": "8"
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the derivative of x²?",
+    "options": ["x", "2x", "x²", "2", "3x"],
+    "answer": "2x"
+  },
+  {
+    "subject": "Mathematics",
+    "question": "What is the sum of the angles of a triangle?",
+    "options": ["90°", "180°", "270°", "360°", "120°"],
+    "answer": "180°"
+  },
+
+  {
+    "subject": "Web Development",
+    "question": "What does HTML stand for?",
+    "options": [
+      "Hyper Text Markup Language",
+      "High Text Machine Language",
+      "Hyper Tool Multi Language",
+      "Home Text Markup Language",
+      "Hyperlinks Text Management Language"
+    ],
+    "answer": "Hyper Text Markup Language"
+  },
+  {
+    "subject": "Web Development",
+    "question": "Which language is used to style web pages?",
+    "options": ["Python", "HTML", "CSS", "C++", "SQL"],
+    "answer": "CSS"
+  },
+  {
+    "subject": "Web Development",
+    "question": "Which HTML tag is used to create a hyperlink?",
+    "options": ["<p>", "<a>", "<h1>", "<img>", "<br>"],
+    "answer": "<a>"
+  },
+  {
+    "subject": "Web Development",
+    "question": "Which HTML tag is used to insert an image?",
+    "options": ["<image>", "<picture>", "<img>", "<src>", "<photo>"],
+    "answer": "<img>"
+  },
+  {
+    "subject": "Web Development",
+    "question": "What does CSS stand for?",
+    "options": [
+      "Computer Style Sheets",
+      "Creative Style System",
+      "Cascading Style Sheets",
+      "Colorful Style Sheets",
+      "Coded Style Syntax"
+    ],
+    "answer": "Cascading Style Sheets"
+  }
+]

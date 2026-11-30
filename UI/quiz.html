@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Quiz</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="quiz-page">
+
+    <div class="quiz-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+
+            <h2>QUIZ MASTER</h2>
+
+            <div class="progress-circle">
+                <span>{{ q_no }}/{{ total }}</span>
+            </div>
+
+            <p>Question Progress</p>
+
+            <div class="sidebar-info">
+                <p>📚 Python Quiz</p>
+                <p>❓ {{ total }} Questions</p>
+            </div>
+
+            <form action="{{ url_for('quiz', q_no=q_no) }}" method="POST">
+                <button type="submit" name="action" value="finish" class="end-btn">
+                    End Quiz
+                </button>
+            </form>
+
+        </aside>
+
+        <!-- RIGHT QUESTION AREA -->
+        <main class="question-area">
+
+            <div class="question-card">
+
+                <h3>{{ question.subject }} QUIZ</h3>
+
+                <p class="question-number">
+                    Question {{ q_no }} of {{ total }}
+                </p>
+
+                <h2>{{ question.question }}</h2>
+
+                <form method="POST">
+
+                    <div class="options">
+
+                        {% for option in question.options %}
+
+                        <label class="option">
+                            <input type="radio" name="answer" value="{{ option }}" required>
+                            <span>{{ option }}</span>
+                        </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% if q_no < total %}
+                        <button type="submit" class="next-btn">
+                            Next →
+                        </button>
+                    {% else %}
+                        <button type="submit" name="action" value="finish" class="next-btn">
+                            Submit Quiz
+                        </button>
+                    {% endif %}
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

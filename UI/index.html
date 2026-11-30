@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Master</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="home-page">
+
+    <div class="home-container">
+
+        <h1>QUIZ MASTER</h1>
+
+        <h2>Choose Your Subject</h2>
+
+        <p>Select a subject and test your knowledge!</p>
+
+        <div class="quiz-info">
+
+            <a href="{{ url_for('start', subject='Python') }}" class="subject-btn">
+                Python
+            </a>
+
+            <a href="{{ url_for('start', subject='DSA') }}" class="subject-btn">
+                Data Structures & Algorithms
+            </a>
+
+            <a href="{{ url_for('start', subject='Mathematics') }}" class="subject-btn">
+                Mathematics
+            </a>
+
+            <a href="{{ url_for('start', subject='Web Development') }}" class="subject-btn">
+                Web Development
+            </a>
+
+        </div>
+
+        <p>Total Subjects: 4</p>
+        <p>Questions per Subject: 5</p>
+
+    </div>
+
+</body>
+</html>

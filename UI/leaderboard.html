@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizMaster Leaderboard</title>
+    
+</head>
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='leaderboard.css') }}">
+
+<body>
+
+    <header>
+        <h1>🏆 Leaderboard</h1>
+        <p>Top Performers of Quiz Master</p>
+    </header>
+
+    <section class="podium">
+
+        {% for student in top_three %}
+        <div class="podium-card rank-{{ student.rank }}">
+
+            <div class="avatar">
+                {{ student.name[0] | upper }}
+            </div>
+
+            <div class="podium-box">
+                <div class="rank-number">{{ student.rank }}</div>
+                <h2>{{ student.name }}</h2>
+                <p>{{ student.percentage }}%</p>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </section>
+
+    <section class="ranking">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th colspan="2">Name</th>
+                    <th>Score</th>
+                    <th>Quiz Completion</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                {% if student.rank > 3 %}
+                <tr>
+                    <td>{{ student.rank }}</td>
+                    <td>
+                        <span class="small-avatar">
+                            {{ student.name[0] | upper }}
+                        </span>
+                    </td>
+                    <td class="student-name">{{ student.name }}</td>
+                    <td>{{ student.percentage }}%</td>
+                    <td>{{ student.score }}/{{ student.total }}</td>
+                </tr>
+                {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </section>
+
+</body>
+</html>

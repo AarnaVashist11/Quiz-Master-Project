@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Master | Result Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">🧠</span><span>Quiz Master</span></div>
+    <nav>
+      <a href="/">▦ &nbsp; Dashboard</a>
+      <a class="active" href="/result">▥ &nbsp; Analysis</a>
+      <a href="/review">◷ &nbsp; History / Review</a>
+      <a href="#leaderboard">♙ &nbsp; Leaderboard</a>
+      <a href="#settings">⚙ &nbsp; Settings</a>
+    </nav>
+    <div class="sidebar-bottom"><span>Logged in as</span><strong>{{ result.student_name }}</strong></div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div><p class="eyebrow">QUIZ MASTER / REPORT</p><h1>🏆 Your Result Analysis</h1>
+      <p class="muted">{{ result.quiz_title }} · {{ result.completed_at }}</p></div>
+      <div class="avatar">{{ result.student_name[:1]|upper }}</div>
+    </header>
+
+    <section class="overview-grid">
+      <article class="panel score-panel">
+        <h2>Overall Score</h2>
+        <div class="progress-ring" style="--score: {{ result.percentage }};">
+          <div class="ring-inner"><strong>{{ result.percentage }}%</strong><span>Score</span></div>
+        </div>
+        <h3 class="excellent">{% if result.percentage >= 80 %}Excellent!{% elif result.percentage >= 60 %}Good Job!{% else %}Keep Practising!{% endif %}</h3>
+        <p class="muted">{{ result.correct }} out of {{ result.total }} questions correct</p>
+      </article>
+
+      <article class="stats-column">
+        <div class="stat-card correct"><span class="stat-symbol">✓</span><div><small>Correct</small><strong>{{ result.correct }}</strong></div></div>
+        <div class="stat-card wrong"><span class="stat-symbol">✕</span><div><small>Wrong</small><strong>{{ result.wrong }}</strong></div></div>
+        <div class="stat-card unanswered"><span class="stat-symbol">−</span><div><small>Unanswered</small><strong>{{ result.unanswered }}</strong></div></div>
+      </article>
+
+      <article class="panel subject-panel">
+        <div class="panel-heading"><h2>Subject Performance</h2><span class="tag">Accuracy</span></div>
+        <canvas id="subjectChart" aria-label="Subject performance bar chart"></canvas>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel insight-panel">
+        <h2>💡 Key Insights</h2>
+        <p>{{ result.insight }}</p>
+        <p class="small-note">Tip: Review the questions you answered incorrectly and practise those topics.</p>
+        <a class="primary-button" href="/review">Review Answers <span>→</span></a>
+      </article>
+      <article class="panel distribution-panel">
+        <h2>Answer Distribution</h2>
+        <div class="donut-wrap"><canvas id="answerChart" aria-label="Correct, wrong and unanswered doughnut chart"></canvas></div>
+        <div class="legend">
+          <span><i class="dot green"></i>Correct</span>
+          <span><i class="dot pink"></i>Wrong</span>
+          <span><i class="dot purple"></i>Unanswered</span>
+        </div>
+      </article>
+    </section>
+    <footer>Quiz Master · Result generated automatically from your quiz attempt</footer>
+  </main>
+</div>
+
+<script>
+const subjectLabels = {{ result.subject_names | tojson }};
+const subjectScores = {{ result.subject_scores | tojson }};
+const correct = {{ result.correct }};
+const wrong = {{ result.wrong }};
+const unanswered = {{ result.unanswered }};
+
+new Chart(document.getElementById('subjectChart'), {
+  type: 'bar',
+  data: { labels: subjectLabels, datasets: [{ label: 'Accuracy (%)', data: subjectScores,
+    backgroundColor: ['#7658ee','#9a7cf5','#5cc8b4','#f08ca9'], borderRadius: 9, maxBarThickness: 34 }] },
+  options: { responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.raw + '% accuracy' } } },
+    scales: { y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#eeeaf8' } },
+              x: { grid: { display: false } } } }
+});
+
+new Chart(document.getElementById('answerChart'), {
+  type: 'doughnut',
+  data: { labels: ['Correct','Wrong','Unanswered'], datasets: [{ data: [correct, wrong, unanswered],
+    backgroundColor: ['#43bda9','#ee7597','#9c8be8'], borderWidth: 0, hoverOffset: 5 }] },
+  options: { responsive: true, maintainAspectRatio: false, cutout: '68%',
+    plugins: { legend: { display: false } } }
+});
+</script>
+</body>
+</html>
+
